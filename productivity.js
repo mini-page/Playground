@@ -955,6 +955,10 @@ zenStart?.addEventListener('click', () => {
         }
         clearInterval(zenCountdown);
         zenCountdown = null;
+        const minutes = parseInt(focusMinutes?.value, 10) || 25;
+        logFocus(minutes);
+        renderFocusGraph();
+        updateDashboard();
     }, 1000);
 });
 
@@ -980,6 +984,10 @@ zenTaskSave?.addEventListener('click', () => {
         storage.set('zenTask', value);
     }
     renderZenMode();
+});
+
+exitZen?.addEventListener('click', () => {
+    setFocusMode(false);
 });
 
 function updateMonthlyFocusTotal() {
