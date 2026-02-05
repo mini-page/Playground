@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UG-SOC | Productivity Playground</title>
+    <meta name="description" content="A private productivity playground with tasks, habits, notes, and timers.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="./productivity.css">
+</head>
+<body class="prod-body font-body selection:bg-soc-primary selection:text-white">
+    <div class="noise-overlay"></div>
+
+    <div class="prod-shell">
+        <button class="prod-fab" id="prodMenuToggle" aria-label="Open navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="prod-menu-overlay" id="prodMenuOverlay" aria-hidden="true">
+            <div class="prod-menu">
+                <div class="prod-brand">
+                    <span class="prod-brand-kicker">UG-SOC</span>
+                    <span class="prod-brand-title">Playground</span>
+                </div>
+                <nav class="prod-nav">
+                    <button class="prod-nav-btn active" data-target="dashboard" data-title="Dashboard">Dashboard</button>
+                    <button class="prod-nav-btn" data-target="tasks" data-title="Tasks">Tasks</button>
+                    <button class="prod-nav-btn" data-target="todos" data-title="Todos">Todos</button>
+                    <button class="prod-nav-btn" data-target="habits" data-title="Habits">Habits</button>
+                    <button class="prod-nav-btn" data-target="timer" data-title="Timer">Timer</button>
+                    <button class="prod-nav-btn" data-target="notes" data-title="Notes">Notes</button>
+                    <button class="prod-nav-btn" data-target="events" data-title="Events">Events</button>
+                    <button class="prod-nav-btn" data-target="settings" data-title="Settings">Settings</button>
+                </nav>
+                <div class="prod-menu-footer">
+                    <a class="prod-back" href="../index.html">Back to Index</a>
+                </div>
+            </div>
+        </div>
+
+        <main class="prod-main">
+            <header class="prod-header">
+                <div>
+                    <p class="prod-kicker">Productivity Playground</p>
+                    <h1 id="prodViewTitle">Dashboard</h1>
+                </div>
+                <div class="prod-header-actions">
+                    <button class="prod-action" data-quick="focus">Zen Mode</button>
+                    <button class="prod-action" data-quick="reset">Reset Today</button>
+                </div>
+            </header>
+
+            <section class="prod-view active" data-view="dashboard">
+                <div class="prod-grid">
+                    <div class="prod-card">
+                        <h3>Today’s Pulse</h3>
+                        <p class="prod-muted">Snapshot of your workflow.</p>
+                        <div class="prod-metrics">
+                            <div>
+                                <span class="prod-metric-label">Todos</span>
+                                <span class="prod-metric" id="metricTodos">0</span>
+                            </div>
+                            <div>
+                                <span class="prod-metric-label">Tasks</span>
+                                <span class="prod-metric" id="metricTasks">0</span>
+                            </div>
+                            <div>
+                                <span class="prod-metric-label">Habits</span>
+                                <span class="prod-metric" id="metricHabits">0</span>
+                            </div>
+                        </div>
+                        <div class="prod-metrics prod-metrics-secondary">
+                            <div>
+                                <span class="prod-metric-label">Done Today</span>
+                                <span class="prod-metric" id="metricDone">0</span>
+                            </div>
+                            <div>
+                                <span class="prod-metric-label">Focus Sessions</span>
+                                <span class="prod-metric" id="metricFocus">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="prod-card">
+                        <h3>Notes & Ideas</h3>
+                        <p class="prod-muted">Capture thoughts, store snippets.</p>
+                        <div class="prod-inline">
+                            <span class="prod-pill">Quick Notes</span>
+                            <span class="prod-pill">Brain Dump</span>
+                            <span class="prod-pill">Weekly Review</span>
+                        </div>
+                        <p class="prod-muted prod-small">Use the Notes panel to draft and save.</p>
+                    </div>
+                    <div class="prod-card">
+                        <h3>Focus Session</h3>
+                        <p class="prod-muted">Pomodoro-ready timer with custom loops.</p>
+                        <button class="prod-cta" data-jump="timer">Launch Timer</button>
+                    </div>
+                    <div class="prod-card">
+                        <div class="prod-card-header">
+                            <div>
+                                <h3>Today</h3>
+                                <p class="prod-muted">Keep a quick eye on your calendar.</p>
+                            </div>
+                            <div class="prod-toggle" role="group" aria-label="Calendar view">
+                                <button type="button" class="prod-toggle-btn active" data-calendar="month">Month</button>
+                                <button type="button" class="prod-toggle-btn" data-calendar="week">Week</button>
+                            </div>
+                        </div>
+                        <div class="prod-calendar" id="prodCalendar"></div>
+                    </div>
+                    <div class="prod-card">
+                        <h3>Next Event</h3>
+                        <p class="prod-muted">Upcoming on your timeline.</p>
+                        <div class="prod-next-event" id="nextEvent">No upcoming events.</div>
+                    </div>
+                    <div class="prod-card">
+                        <h3>Time Left</h3>
+                        <p class="prod-muted">Remaining daylight in your timezone.</p>
+                        <div class="prod-time-left">
+                            <div class="prod-time-left-value" id="timeLeftValue">--:--</div>
+                            <div class="prod-time-left-label" id="timeLeftLabel">--</div>
+                            <div class="prod-time-left-bar">
+                                <span id="timeLeftBar"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="prod-card">
+                        <h3>Habit Heatmap</h3>
+                        <p class="prod-muted">Consistency across the last 8 weeks.</p>
+                        <div class="prod-heatmap-legend">
+                            <span>Low</span>
+                            <div class="legend-bars">
+                                <span class="cell"></span>
+                                <span class="cell level-1"></span>
+                                <span class="cell level-2"></span>
+                                <span class="cell level-3"></span>
+                                <span class="cell level-4"></span>
+                            </div>
+                            <span>High</span>
+                        </div>
+                        <div class="prod-heatmap" id="habitHeatmap"></div>
+                    </div>
+                    <div class="prod-card">
+                        <h3>Focus Graph</h3>
+                        <p class="prod-muted">Minutes logged by day.</p>
+                        <div class="prod-focus-toggle">
+                            <label class="prod-toggle-label">
+                                <input type="checkbox" id="showMonthlyTotal">
+                                Show monthly total
+                            </label>
+                            <span class="prod-focus-total" id="focusTotal">--</span>
+                        </div>
+                        <div class="prod-graph" id="focusGraph"></div>
+                        <div class="prod-graph-labels" id="focusGraphLabels"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="prod-view" data-view="tasks">
+                <div class="prod-card">
+                    <h3>Task Stack</h3>
+                    <p class="prod-muted">Prioritize work with lightweight status tracking.</p>
+                    <form class="prod-form" id="taskForm">
+                        <input type="text" placeholder="Add a task..." list="taskSuggestions" required>
+                        <select>
+                            <option value="todo">To Do</option>
+                            <option value="doing">In Progress</option>
+                            <option value="done">Done</option>
+                        </select>
+                        <button type="submit">Add</button>
+                    </form>
+                    <datalist id="taskSuggestions">
+                        <option value="Ship weekly report"></option>
+                        <option value="Review alerts"></option>
+                        <option value="Update playbook"></option>
+                        <option value="Patch lab machines"></option>
+                        <option value="Code cleanup"></option>
+                        <option value="Draft blog note"></option>
+                        <option value="Plan next sprint"></option>
+                    </datalist>
+                    <div class="prod-list" id="taskList"></div>
+                </div>
+            </section>
+
+            <section class="prod-view" data-view="todos">
+                <div class="prod-card">
+                    <h3>Daily Todos</h3>
+                    <p class="prod-muted">Check them off one by one.</p>
+                    <form class="prod-form" id="todoForm">
+                        <input type="text" placeholder="New todo..." list="todoSuggestions" required>
+                        <button type="submit">Add</button>
+                    </form>
+                    <datalist id="todoSuggestions">
+                        <option value="Check email"></option>
+                        <option value="Log study progress"></option>
+                        <option value="Stretch break"></option>
+                        <option value="Refill water"></option>
+                        <option value="Push updates"></option>
+                        <option value="Review notes"></option>
+                    </datalist>
+                    <div class="prod-list" id="todoList"></div>
+                </div>
+            </section>
+
+            <section class="prod-view" data-view="habits">
+                <div class="prod-card">
+                    <h3>Habit Tracker</h3>
+                    <p class="prod-muted">Keep streaks alive across the week.</p>
+                    <form class="prod-form" id="habitForm">
+                        <input type="text" placeholder="Add a habit..." list="habitSuggestions" required>
+                        <button type="submit">Add</button>
+                    </form>
+                    <datalist id="habitSuggestions">
+                        <option value="Morning stretch"></option>
+                        <option value="Walk 20 minutes"></option>
+                        <option value="Read 10 pages"></option>
+                        <option value="Hydration check"></option>
+                        <option value="Daily journal"></option>
+                        <option value="Meditate 5 minutes"></option>
+                    </datalist>
+                    <div class="prod-habits" id="habitList"></div>
+                </div>
+            </section>
+
+            <section class="prod-view" data-view="timer">
+                <div class="prod-card">
+                    <h3>Focus Timer</h3>
+                    <p class="prod-muted">Pomodoro or custom sessions.</p>
+                    <div class="prod-timer">
+                        <div class="prod-timer-display" id="timerDisplay">25:00</div>
+                        <div class="prod-timer-controls">
+                            <button class="prod-cta" id="timerStart">Start</button>
+                            <button class="prod-action" id="timerPause">Pause</button>
+                            <button class="prod-action" id="timerReset">Reset</button>
+                        </div>
+                        <div class="prod-timer-settings">
+                            <label>
+                                Focus (min)
+                                <input type="number" min="1" max="90" value="25" id="focusMinutes">
+                            </label>
+                            <label>
+                                Break (min)
+                                <input type="number" min="1" max="30" value="5" id="breakMinutes">
+                            </label>
+                            <label>
+                                Mode
+                                <select id="timerMode">
+                                    <option value="focus">Focus</option>
+                                    <option value="break">Break</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="prod-view" data-view="notes">
+                <div class="prod-card">
+                    <h3>Notes</h3>
+                    <p class="prod-muted">Quick markdown-style notes (plain text saved).</p>
+                    <form class="prod-form prod-form-stack" id="noteForm">
+                        <input type="text" placeholder="Note title" required>
+                        <textarea rows="4" placeholder="Write your note..."></textarea>
+                        <button type="submit">Save Note</button>
+                    </form>
+                    <div class="prod-notes" id="noteList"></div>
+                </div>
+            </section>
+
+            <section class="prod-view" data-view="events">
+                <div class="prod-card">
+                    <h3>Events</h3>
+                    <p class="prod-muted">Plan the week with quick date stamps.</p>
+                    <form class="prod-form" id="eventForm">
+                        <input type="date" required>
+                        <input type="text" placeholder="Event title..." required>
+                        <button type="submit">Add</button>
+                    </form>
+                    <div class="prod-list" id="eventList"></div>
+                </div>
+            </section>
+
+            <section class="prod-view" data-view="settings">
+                <div class="prod-card">
+                    <h3>Profiles</h3>
+                    <p class="prod-muted">Switch workspaces or create new ones.</p>
+                    <div class="prod-settings-row">
+                        <label for="profileSelect">Active profile</label>
+                        <select id="profileSelect" aria-label="Select profile"></select>
+                    </div>
+                    <div class="prod-settings-row">
+                        <label for="profileTheme">Theme</label>
+                        <select id="profileTheme" aria-label="Select profile theme">
+                            <option value="ember">Ember</option>
+                            <option value="ocean">Ocean</option>
+                            <option value="mint">Mint</option>
+                            <option value="violet">Violet</option>
+                        </select>
+                    </div>
+                    <div class="prod-settings-actions">
+                        <button class="prod-action" id="profileAdd">New Profile</button>
+                        <button class="prod-action" id="profileRename">Rename</button>
+                        <button class="prod-action" id="profileDelete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="prod-card">
+                    <h3>Zen Mode</h3>
+                    <p class="prod-muted">Lock in with a clean, single-focus view.</p>
+                    <div class="prod-settings-actions">
+                        <button class="prod-cta" id="toggleFocus">Toggle Zen Mode</button>
+                    </div>
+                </div>
+
+                <div class="prod-card">
+                    <h3>Data Portability</h3>
+                    <p class="prod-muted">Export or import your workspace anytime.</p>
+                    <div class="prod-settings-actions">
+                        <button class="prod-cta" id="exportData">Export Profile</button>
+                        <button class="prod-action" id="exportAll">Export All</button>
+                        <button class="prod-action" id="importData">Import Profile</button>
+                        <input type="file" id="importFile" accept="application/json" hidden>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div class="prod-zen" id="prodZen" aria-hidden="true">
+        <div class="prod-zen-panel">
+            <p class="prod-zen-kicker">Zen Mode</p>
+            <div class="prod-zen-time" id="prodZenTime">00:00</div>
+            <p class="prod-zen-subtitle">Focus on what matters right now.</p>
+            <div class="prod-zen-timer">
+                <div class="prod-zen-timer-display" id="prodZenTimerDisplay">25:00</div>
+                <div class="prod-zen-timer-controls">
+                    <button class="prod-cta" id="zenStart">Start</button>
+                    <button class="prod-action" id="zenPause">Pause</button>
+                    <button class="prod-action" id="zenReset">Reset</button>
+                </div>
+            </div>
+            <div class="prod-zen-task-input">
+                <input type="text" id="zenTaskInput" placeholder="Set single focus task...">
+                <button class="prod-action" id="zenTaskSave">Save</button>
+            </div>
+            <div class="prod-zen-tasks" id="prodZenTasks"></div>
+            <button class="prod-cta" id="exitZen">Exit Zen</button>
+        </div>
+    </div>
+
+    <script src="./productivity.js"></script>
+</body>
+</html>
