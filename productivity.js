@@ -40,6 +40,7 @@ const storage = {
 const views = document.querySelectorAll('.prod-view');
 const navButtons = document.querySelectorAll('.prod-nav-btn');
 const viewTitle = document.getElementById('prodViewTitle');
+const clockEl = document.getElementById('prodClock');
 const profileSelect = document.getElementById('profileSelect');
 const profileAdd = document.getElementById('profileAdd');
 const profileRename = document.getElementById('profileRename');
@@ -739,12 +740,24 @@ function updateTimeLeft() {
     const total = 24 * 60 * 60 * 1000;
     const hours = Math.floor(diff / (1000 * 60 * 60));
     const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    valueEl.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
-    labelEl.textContent = `${hours}h ${minutes}m remaining today`;
+    const seconds = Math.floor((diff / 1000) % 60);
+    valueEl.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    labelEl.textContent = `${hours}h ${minutes}m ${seconds}s remaining today`;
     if (barEl) {
         const remainingRatio = diff / total;
         barEl.style.width = `${Math.max(0, Math.min(1, remainingRatio)) * 100}%`;
     }
+}
+
+function updateClock() {
+    if (!clockEl) return;
+    const now = new Date();
+    let hours = now.getHours();
+    const period = hours >= 12 ? 'PM' : 'AM';
+    hours %= 12;
+    if (hours === 0) hours = 12;
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    clockEl.textContent = `${hours}:${minutes} ${period}`;
 }
 
 function renderNextEvent() {
@@ -1020,7 +1033,9 @@ applyFocusMode();
 const lastView = storage.get('lastView', 'dashboard');
 setView(lastView);
 initAll();
-setInterval(updateTimeLeft, 60000);
+setInterval(updateTimeLeft, 1000);
+updateClock();
+setInterval(updateClock, 1000);
 updateMonthlyFocusTotal();
 
 showMonthlyTotal?.addEventListener('change', updateMonthlyFocusTotal);

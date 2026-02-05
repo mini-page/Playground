@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UG-SOC | Productivity Playground</title>
     <meta name="description" content="A private productivity playground with tasks, habits, notes, and timers.">
+    <link rel="icon" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/svgs/solid/gauge-high.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@300;500;700&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="./productivity.css">
 </head>
@@ -18,9 +20,7 @@
 
     <div class="prod-shell">
         <button class="prod-fab" id="prodMenuToggle" aria-label="Open navigation">
-            <span></span>
-            <span></span>
-            <span></span>
+            <i class="fa-solid fa-bars"></i>
         </button>
         <div class="prod-menu-overlay" id="prodMenuOverlay" aria-hidden="true">
             <div class="prod-menu">
@@ -29,17 +29,41 @@
                     <span class="prod-brand-title">Playground</span>
                 </div>
                 <nav class="prod-nav">
-                    <button class="prod-nav-btn active" data-target="dashboard" data-title="Dashboard">Dashboard</button>
-                    <button class="prod-nav-btn" data-target="tasks" data-title="Tasks">Tasks</button>
-                    <button class="prod-nav-btn" data-target="todos" data-title="Todos">Todos</button>
-                    <button class="prod-nav-btn" data-target="habits" data-title="Habits">Habits</button>
-                    <button class="prod-nav-btn" data-target="timer" data-title="Timer">Timer</button>
-                    <button class="prod-nav-btn" data-target="notes" data-title="Notes">Notes</button>
-                    <button class="prod-nav-btn" data-target="events" data-title="Events">Events</button>
-                    <button class="prod-nav-btn" data-target="settings" data-title="Settings">Settings</button>
+                    <button class="prod-nav-btn active" data-target="dashboard" data-title="Dashboard">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        Dashboard
+                    </button>
+                    <button class="prod-nav-btn" data-target="tasks" data-title="Tasks">
+                        <i class="fa-solid fa-list-check"></i>
+                        Tasks
+                    </button>
+                    <button class="prod-nav-btn" data-target="todos" data-title="Todos">
+                        <i class="fa-solid fa-list-ul"></i>
+                        Todos
+                    </button>
+                    <button class="prod-nav-btn" data-target="habits" data-title="Habits">
+                        <i class="fa-solid fa-repeat"></i>
+                        Habits
+                    </button>
+                    <button class="prod-nav-btn" data-target="timer" data-title="Timer">
+                        <i class="fa-solid fa-stopwatch"></i>
+                        Timer
+                    </button>
+                    <button class="prod-nav-btn" data-target="notes" data-title="Notes">
+                        <i class="fa-solid fa-note-sticky"></i>
+                        Notes
+                    </button>
+                    <button class="prod-nav-btn" data-target="events" data-title="Events">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Events
+                    </button>
+                    <button class="prod-nav-btn" data-target="settings" data-title="Settings">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </button>
                 </nav>
                 <div class="prod-menu-footer">
-                    <a class="prod-back" href="../index.html">Back to Index</a>
+                    <a class="prod-back" href="https://mini-page.github.io/ugsoc/" target="_blank" rel="noopener">Go to Portfolio</a>
                 </div>
             </div>
         </div>
@@ -48,7 +72,7 @@
             <header class="prod-header">
                 <div>
                     <p class="prod-kicker">Productivity Playground</p>
-                    <h1 id="prodViewTitle">Dashboard</h1>
+                    <h1 id="prodClock" class="prod-clock" aria-live="polite">--:-- --</h1>
                 </div>
                 <div class="prod-header-actions">
                     <button class="prod-action" data-quick="focus">Zen Mode</button>

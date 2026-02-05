@@ -76,12 +76,9 @@ html[data-theme="light"] {
     cursor: pointer;
 }
 
-.prod-fab span {
-    display: block;
-    width: 20px;
-    height: 2px;
-    background: #0f172a;
-    border-radius: 999px;
+.prod-fab i {
+    font-size: 1.1rem;
+    color: #0f172a;
 }
 
 .prod-menu-overlay {
@@ -113,6 +110,8 @@ html[data-theme="light"] {
     display: flex;
     flex-direction: column;
     gap: 22px;
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
 }
 
 .prod-brand {
@@ -152,6 +151,9 @@ html[data-theme="light"] {
     text-align: left;
     cursor: pointer;
     transition: border 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .prod-nav-btn:hover {
@@ -161,10 +163,19 @@ html[data-theme="light"] {
 }
 
 .prod-nav-btn.active {
-    background: linear-gradient(120deg, rgba(56, 189, 248, 0.15), rgba(249, 115, 22, 0.15));
-    border-color: rgba(56, 189, 248, 0.45);
-    color: #e2e8f0;
-    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.15);
+    background: var(--prod-accent-soft);
+    border-color: var(--prod-accent);
+    color: var(--prod-text);
+    box-shadow: none;
+}
+
+.prod-nav-btn i {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
 }
 
 .prod-menu-footer {
@@ -222,6 +233,11 @@ html[data-theme="light"] {
     margin-top: 6px;
     font-size: clamp(1.8rem, 3vw, 2.4rem);
     letter-spacing: 0.01em;
+}
+
+.prod-clock {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
 }
 
 .prod-header-actions {
@@ -295,7 +311,7 @@ html[data-theme="light"] {
 
 .prod-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(4, minmax(220px, 1fr));
     gap: 20px;
 }
 
@@ -317,10 +333,14 @@ html[data-theme="light"] {
     color: var(--prod-muted);
     font-size: 0.85rem;
     margin-bottom: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
 }
 
 .prod-small {
     font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
 }
 
 .prod-inline {
@@ -359,6 +379,8 @@ html[data-theme="light"] {
     font-size: 0.7rem;
     color: var(--prod-muted);
     display: block;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
 }
 
 .prod-form {
@@ -661,6 +683,8 @@ html[data-theme="light"] .prod-body select option {
     gap: 8px;
     font-size: 0.7rem;
     color: var(--prod-muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
 }
 
 .prod-heatmap-legend .legend-bars {
@@ -704,6 +728,8 @@ html[data-theme="light"] .prod-body select option {
     color: var(--prod-muted);
     margin-top: 8px;
     text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
 }
 
 .prod-focus-toggle {
@@ -714,6 +740,8 @@ html[data-theme="light"] .prod-body select option {
     margin-top: 8px;
     font-size: 0.75rem;
     color: var(--prod-muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
 }
 
 .prod-toggle-label {
@@ -792,6 +820,8 @@ html[data-theme="light"] .prod-body select option {
 .prod-time-left-label {
     color: var(--prod-muted);
     font-size: 0.85rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
 }
 
 .prod-focus .prod-fab {
@@ -841,6 +871,8 @@ html[data-theme="light"] .prod-body select option {
 .prod-zen-subtitle {
     color: var(--prod-muted);
     font-size: 0.9rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
 }
 
 .prod-zen-tasks {
@@ -945,6 +977,10 @@ html[data-theme="light"] .prod-body select option {
     .prod-menu {
         width: min(320px, 88vw);
     }
+
+    .prod-grid {
+        grid-template-columns: repeat(3, minmax(220px, 1fr));
+    }
 }
 
 @media (max-width: 720px) {
@@ -986,6 +1022,26 @@ html[data-theme="light"] .prod-body select option {
     .prod-calendar {
         grid-template-columns: repeat(7, minmax(20px, 1fr));
         gap: 4px;
+    }
+
+    .prod-grid {
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+    }
+
+    .prod-menu {
+        width: min(320px, 92vw);
+        margin: 0 0 88px 16px;
+    }
+}
+
+@media (max-width: 520px) {
+    .prod-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .prod-menu {
+        width: min(300px, 94vw);
+        margin: 0 0 80px 12px;
     }
 }
 .prod-zen-close {
