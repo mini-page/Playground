@@ -235,9 +235,40 @@ html[data-theme="light"] {
     letter-spacing: 0.01em;
 }
 
+.prod-title {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.prod-title-text {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.prod-title-text.is-hidden {
+    display: none;
+}
+
 .prod-clock {
     font-family: 'JetBrains Mono', monospace;
     letter-spacing: 0.04em;
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    font-weight: 700;
+}
+
+.prod-clock-date {
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--prod-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.prod-clock.is-hidden,
+.prod-clock-date.is-hidden {
+    display: none;
 }
 
 .prod-header-actions {
@@ -347,6 +378,168 @@ html[data-theme="light"] {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+}
+
+.prod-mood-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.prod-mood {
+    border: 1px solid var(--prod-border);
+    background: rgba(10, 14, 22, 0.6);
+    color: var(--prod-text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.prod-mood:hover {
+    border-color: var(--prod-accent);
+    color: var(--prod-accent);
+    transform: translateY(-1px);
+}
+
+.prod-mood.is-active {
+    border-color: var(--prod-accent);
+    background: var(--prod-accent-soft);
+    color: var(--prod-text);
+}
+
+.prod-mood-footer {
+    margin-top: 12px;
+}
+
+.prod-sleep {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.prod-sleep-score {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.prod-sleep input[type="range"] {
+    width: 100%;
+    accent-color: var(--prod-accent);
+}
+
+.prod-sleep-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--prod-muted);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.prod-water {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.prod-water-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.prod-water-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.prod-water-target {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--prod-muted);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.prod-water-target input {
+    width: 90px;
+    background: rgba(10, 14, 22, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: var(--prod-text);
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+}
+
+.prod-water-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(8, 12, 18, 0.75);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--prod-border);
+}
+
+.prod-water-bar span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, rgba(34, 197, 94, 0.85), rgba(34, 197, 94, 0.2));
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.4);
+    transition: width 0.4s ease;
+}
+
+.prod-water-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.prod-budget {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.prod-budget-row {
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--prod-muted);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.prod-budget-row input {
+    background: rgba(10, 14, 22, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: var(--prod-text);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+}
+
+.prod-budget-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 720px) {
+    .prod-budget-row {
+        grid-template-columns: 1fr;
+    }
 }
 
 .prod-pill {

@@ -1,4 +1,4 @@
-const baseKeys = ['todos', 'tasks', 'habits', 'notes', 'events', 'timer', 'theme', 'focus'];
+const baseKeys = ['todos', 'tasks', 'habits', 'notes', 'events', 'timer', 'theme', 'focus', 'mood', 'sleepLog', 'waterLog', 'waterTarget', 'budgetMonthly', 'spendLog'];
 const globalStorage = {
     get(key, fallback) {
         const raw = localStorage.getItem(`prod:${key}`);
@@ -40,7 +40,9 @@ const storage = {
 const views = document.querySelectorAll('.prod-view');
 const navButtons = document.querySelectorAll('.prod-nav-btn');
 const viewTitle = document.getElementById('prodViewTitle');
+const titleText = document.getElementById('prodTitleText');
 const clockEl = document.getElementById('prodClock');
+const clockDateEl = document.getElementById('prodClockDate');
 const profileSelect = document.getElementById('profileSelect');
 const profileAdd = document.getElementById('profileAdd');
 const profileRename = document.getElementById('profileRename');
@@ -55,6 +57,24 @@ const showMonthlyTotal = document.getElementById('showMonthlyTotal');
 const calendarToggles = document.querySelectorAll('[data-calendar]');
 const menuToggle = document.getElementById('prodMenuToggle');
 const menuOverlay = document.getElementById('prodMenuOverlay');
+const moodOptions = document.getElementById('moodOptions');
+const moodStatus = document.getElementById('moodStatus');
+const sleepRange = document.getElementById('sleepRange');
+const sleepScore = document.getElementById('sleepScore');
+const sleepStatus = document.getElementById('sleepStatus');
+const saveSleep = document.getElementById('saveSleep');
+const waterValue = document.getElementById('waterValue');
+const waterTarget = document.getElementById('waterTarget');
+const waterBar = document.getElementById('waterBar');
+const waterStatus = document.getElementById('waterStatus');
+const waterReset = document.getElementById('waterReset');
+const budgetMonthly = document.getElementById('budgetMonthly');
+const budgetSpend = document.getElementById('budgetSpend');
+const budgetAdd = document.getElementById('budgetAdd');
+const budgetToday = document.getElementById('budgetToday');
+const budgetMonth = document.getElementById('budgetMonth');
+const budgetRemaining = document.getElementById('budgetRemaining');
+const budgetStatus = document.getElementById('budgetStatus');
 const zenPanel = document.getElementById('prodZen');
 const zenTime = document.getElementById('prodZenTime');
 const zenTasks = document.getElementById('prodZenTasks');
@@ -86,7 +106,13 @@ const setView = (id) => {
     views.forEach(view => view.classList.toggle('active', view.dataset.view === id));
     navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.target === id));
     const btn = Array.from(navButtons).find(b => b.dataset.target === id);
-    if (btn && viewTitle) viewTitle.textContent = btn.dataset.title || 'Dashboard';
+    const showClock = id === 'dashboard';
+    if (btn && titleText) {
+        titleText.textContent = showClock ? '' : (btn.dataset.title || 'Dashboard');
+        titleText.classList.toggle('is-hidden', showClock);
+    }
+    if (clockEl) clockEl.classList.toggle('is-hidden', !showClock);
+    if (clockDateEl) clockDateEl.classList.toggle('is-hidden', !showClock);
     storage.set('lastView', id);
     closeMenu();
 };
@@ -757,7 +783,17 @@ function updateClock() {
     hours %= 12;
     if (hours === 0) hours = 12;
     const minutes = String(now.getMinutes()).padStart(2, '0');
-    clockEl.textContent = `${hours}:${minutes} ${period}`;
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    clockEl.textContent = `${hours}:${minutes}:${seconds} ${period}`;
+    if (clockDateEl) {
+        const dateText = now.toLocaleDateString(undefined, {
+            weekday: 'short',
+            month: 'short',
+            day: '2-digit',
+            year: 'numeric'
+        });
+        clockDateEl.textContent = dateText;
+    }
 }
 
 function renderNextEvent() {
@@ -886,6 +922,10 @@ function initAll() {
     renderHeatmap();
     renderFocusGraph();
     resetZenCountdown();
+    renderMood();
+    renderSleep();
+    renderWater();
+    renderBudget();
 }
 
 function renderZenMode() {
@@ -1019,6 +1059,145 @@ function updateMonthlyFocusTotal() {
     });
     totalEl.textContent = showMonthlyTotal?.checked ? `${total} min this month` : 'Monthly total hidden';
 }
+
+function renderMood() {
+    if (!moodOptions) return;
+    const mood = storage.get('mood', '');
+    const today = new Date().toISOString().slice(0, 10);
+    let activeLabel = '';
+    let activeEmoji = '';
+    moodOptions.querySelectorAll('.prod-mood').forEach(btn => {
+        const isActive = btn.dataset.mood === mood;
+        btn.classList.toggle('is-active', isActive);
+        if (isActive) {
+            activeLabel = btn.dataset.label || btn.dataset.mood || '';
+            activeEmoji = btn.dataset.emoji || '';
+        }
+    });
+    if (moodStatus) {
+        moodStatus.textContent = mood ? `Today: ${activeEmoji} ${activeLabel}` : 'No mood selected.';
+        moodStatus.dataset.date = today;
+    }
+}
+
+function renderSleep() {
+    if (!sleepRange || !sleepScore) return;
+    const today = new Date().toISOString().slice(0, 10);
+    const sleepLog = storage.get('sleepLog', {});
+    const score = sleepLog[today] ?? sleepRange.value;
+    sleepRange.value = score;
+    sleepScore.textContent = `${score}/10`;
+    if (sleepStatus) {
+        sleepStatus.textContent = sleepLog[today] ? `Logged for ${today}` : 'Not logged yet.';
+    }
+}
+
+function renderWater() {
+    if (!waterValue || !waterTarget || !waterBar) return;
+    const today = new Date().toISOString().slice(0, 10);
+    const target = Number(storage.get('waterTarget', waterTarget.value || 2000));
+    const waterLog = storage.get('waterLog', {});
+    const intake = Number(waterLog[today] || 0);
+    waterTarget.value = target;
+    waterValue.textContent = `${intake} ml`;
+    const progress = target > 0 ? Math.min(1, intake / target) : 0;
+    waterBar.style.width = `${progress * 100}%`;
+    if (waterStatus) {
+        waterStatus.textContent = target > 0
+            ? `Today: ${intake} / ${target} ml`
+            : 'Set a daily target.';
+    }
+}
+
+function renderBudget() {
+    if (!budgetMonthly || !budgetToday || !budgetMonth || !budgetRemaining) return;
+    const today = new Date().toISOString().slice(0, 10);
+    const monthKey = today.slice(0, 7);
+    const spendLog = storage.get('spendLog', {});
+    const budget = Number(storage.get('budgetMonthly', budgetMonthly.value || 0));
+    budgetMonthly.value = budget || '';
+    const todaySpend = Number(spendLog[today] || 0);
+    const monthSpend = Object.entries(spendLog)
+        .filter(([date]) => date.startsWith(monthKey))
+        .reduce((sum, [, value]) => sum + Number(value || 0), 0);
+    budgetToday.textContent = `$${todaySpend.toFixed(0)}`;
+    budgetMonth.textContent = `$${monthSpend.toFixed(0)}`;
+    if (budget > 0) {
+        const remaining = Math.max(0, budget - monthSpend);
+        budgetRemaining.textContent = `$${remaining.toFixed(0)}`;
+        if (budgetStatus) {
+            budgetStatus.textContent = `Remaining this month: $${remaining.toFixed(0)}`;
+        }
+    } else {
+        budgetRemaining.textContent = '--';
+        if (budgetStatus) {
+            budgetStatus.textContent = 'Set a monthly budget to start.';
+        }
+    }
+}
+
+moodOptions?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.prod-mood');
+    if (!btn) return;
+    storage.set('mood', btn.dataset.mood);
+    renderMood();
+});
+
+sleepRange?.addEventListener('input', () => {
+    if (!sleepScore) return;
+    sleepScore.textContent = `${sleepRange.value}/10`;
+});
+
+saveSleep?.addEventListener('click', () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const sleepLog = storage.get('sleepLog', {});
+    sleepLog[today] = Number(sleepRange.value);
+    storage.set('sleepLog', sleepLog);
+    renderSleep();
+});
+
+waterTarget?.addEventListener('change', () => {
+    const value = Number(waterTarget.value);
+    storage.set('waterTarget', Number.isFinite(value) && value > 0 ? value : 2000);
+    renderWater();
+});
+
+document.querySelectorAll('[data-water]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const add = Number(btn.dataset.water || 0);
+        if (!add) return;
+        const today = new Date().toISOString().slice(0, 10);
+        const waterLog = storage.get('waterLog', {});
+        waterLog[today] = Number(waterLog[today] || 0) + add;
+        storage.set('waterLog', waterLog);
+        renderWater();
+    });
+});
+
+waterReset?.addEventListener('click', () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const waterLog = storage.get('waterLog', {});
+    delete waterLog[today];
+    storage.set('waterLog', waterLog);
+    renderWater();
+});
+
+budgetMonthly?.addEventListener('change', () => {
+    const value = Number(budgetMonthly.value);
+    storage.set('budgetMonthly', Number.isFinite(value) && value >= 0 ? value : 0);
+    renderBudget();
+});
+
+budgetAdd?.addEventListener('click', () => {
+    const amount = Number(budgetSpend?.value || 0);
+    if (!amount || amount <= 0) return;
+    const today = new Date().toISOString().slice(0, 10);
+    const spendLog = storage.get('spendLog', {});
+    spendLog[today] = Number(spendLog[today] || 0) + amount;
+    storage.set('spendLog', spendLog);
+    if (budgetSpend) budgetSpend.value = '';
+    renderBudget();
+});
 
 if (!localStorage.getItem('prod:profile')) {
     localStorage.setItem('prod:profile', 'Default');

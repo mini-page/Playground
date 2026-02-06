@@ -72,7 +72,11 @@
             <header class="prod-header">
                 <div>
                     <p class="prod-kicker">Productivity Playground</p>
-                    <h1 id="prodClock" class="prod-clock" aria-live="polite">--:-- --</h1>
+                    <h1 id="prodViewTitle" class="prod-title">
+                        <span id="prodTitleText">Dashboard</span>
+                        <span id="prodClock" class="prod-clock" aria-live="polite">--:--:-- --</span>
+                    </h1>
+                    <p id="prodClockDate" class="prod-clock-date">-- --- ----</p>
                 </div>
                 <div class="prod-header-actions">
                     <button class="prod-action" data-quick="focus">Zen Mode</button>
@@ -121,6 +125,20 @@
                         <p class="prod-muted prod-small">Use the Notes panel to draft and save.</p>
                     </div>
                     <div class="prod-card">
+                        <h3>Mood Check-In</h3>
+                        <p class="prod-muted">How are you feeling today?</p>
+                        <div class="prod-mood-options" id="moodOptions">
+                            <button class="prod-mood" data-mood="energized" data-emoji="⚡" data-label="Energized">⚡ Energized</button>
+                            <button class="prod-mood" data-mood="focused" data-emoji="🎯" data-label="Focused">🎯 Focused</button>
+                            <button class="prod-mood" data-mood="calm" data-emoji="🌿" data-label="Calm">🌿 Calm</button>
+                            <button class="prod-mood" data-mood="tired" data-emoji="😴" data-label="Tired">😴 Tired</button>
+                            <button class="prod-mood" data-mood="stressed" data-emoji="😵‍💫" data-label="Stressed">😵‍💫 Stressed</button>
+                        </div>
+                        <div class="prod-mood-footer">
+                            <span class="prod-muted prod-small" id="moodStatus">No mood selected.</span>
+                        </div>
+                    </div>
+                    <div class="prod-card">
                         <h3>Focus Session</h3>
                         <p class="prod-muted">Pomodoro-ready timer with custom loops.</p>
                         <button class="prod-cta" data-jump="timer">Launch Timer</button>
@@ -153,6 +171,73 @@
                                 <span id="timeLeftBar"></span>
                             </div>
                         </div>
+                    </div>
+                    <div class="prod-card">
+                        <h3>Sleep Quality</h3>
+                        <p class="prod-muted">Track how well you slept.</p>
+                        <div class="prod-sleep">
+                            <div class="prod-sleep-score" id="sleepScore">--</div>
+                            <input type="range" min="1" max="10" value="7" id="sleepRange">
+                            <div class="prod-sleep-labels">
+                                <span>Low</span>
+                                <span>High</span>
+                            </div>
+                            <button class="prod-action" id="saveSleep">Save Today</button>
+                        </div>
+                        <p class="prod-muted prod-small" id="sleepStatus">Not logged yet.</p>
+                    </div>
+                    <div class="prod-card">
+                        <h3>Water Intake</h3>
+                        <p class="prod-muted">Stay hydrated throughout the day.</p>
+                        <div class="prod-water">
+                            <div class="prod-water-row">
+                                <div class="prod-water-value" id="waterValue">0 ml</div>
+                                <div class="prod-water-target">
+                                    <label for="waterTarget">Target</label>
+                                    <input type="number" id="waterTarget" min="500" step="100" value="2000">
+                                    <span>ml</span>
+                                </div>
+                            </div>
+                            <div class="prod-water-bar">
+                                <span id="waterBar"></span>
+                            </div>
+                            <div class="prod-water-actions">
+                                <button class="prod-action" data-water="250">+250ml</button>
+                                <button class="prod-action" data-water="500">+500ml</button>
+                                <button class="prod-action" id="waterReset">Reset</button>
+                            </div>
+                        </div>
+                        <p class="prod-muted prod-small" id="waterStatus">Not logged yet.</p>
+                    </div>
+                    <div class="prod-card">
+                        <h3>Budget & Spending</h3>
+                        <p class="prod-muted">Keep your monthly spend in check.</p>
+                        <div class="prod-budget">
+                            <div class="prod-budget-row">
+                                <label for="budgetMonthly">Monthly budget</label>
+                                <input type="number" id="budgetMonthly" min="0" step="1" placeholder="1200">
+                            </div>
+                            <div class="prod-budget-row">
+                                <label for="budgetSpend">Add spending (today)</label>
+                                <input type="number" id="budgetSpend" min="0" step="1" placeholder="25">
+                                <button class="prod-action" id="budgetAdd">Add</button>
+                            </div>
+                            <div class="prod-budget-metrics">
+                                <div>
+                                    <span class="prod-metric-label">Today</span>
+                                    <span class="prod-metric" id="budgetToday">$0</span>
+                                </div>
+                                <div>
+                                    <span class="prod-metric-label">Month</span>
+                                    <span class="prod-metric" id="budgetMonth">$0</span>
+                                </div>
+                                <div>
+                                    <span class="prod-metric-label">Remaining</span>
+                                    <span class="prod-metric" id="budgetRemaining">--</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="prod-muted prod-small" id="budgetStatus">Set a monthly budget to start.</p>
                     </div>
                     <div class="prod-card">
                         <h3>Habit Heatmap</h3>
